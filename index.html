@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Vocacional para Egresados</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Efecto de transición suave entre preguntas */
+    .question-container {
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .hidden-question {
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      position: absolute;
+      height: 0;
+      overflow: hidden;
+    }
+    /* Estilo para opciones seleccionadas */
+    .option-card.selected {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+    /* Barra de progreso animada */
+    .progress-bar {
+      transition: width 0.5s ease;
+    }
+  </style>
+</head>
+<body class="bg-gray-50 font-sans min-h-screen">
+  <div class="max-w-2xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+    <!-- Encabezado -->
+    <div class="text-center mb-10">
+      <div class="flex justify-center mb-6">
+        <img src="https://placehold.co/120x40/3b82f6/FFFFFF?text=Orientación+Vocacional" alt="Logo del test vocacional en azul con texto blanco" class="h-10">
+      </div>
+      <h1 class="text-4xl font-bold text-gray-900 mb-3">¿Qué carrera universitaria se adapta a ti?</h1>
+      <p class="text-xl text-gray-600">Un test diseñado para estudiantes próximos a egresar</p>
+    </div>
+
+    <!-- Barra de progreso -->
+    <div class="mb-8">
+      <div class="h-2 bg-gray-200 rounded-full overflow-hidden">
+        <div id="progress" class="progress-bar h-full bg-blue-500 rounded-full" style="width: 0%"></div>
+      </div>
+      <p id="progress-text" class="text-right text-sm text-gray-500 mt-1">0% completado</p>
+    </div>
+
+    <!-- Formulario -->
+    <form id="testForm" class="space-y-12 relative">
+      <!-- Pregunta 1: Intereses generales -->
+      <div id="question1" class="question-container">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">1. ¿Qué actividades te interesan más?</h2>
+          <div class="grid gap-4 grid-cols-1 sm:grid-cols-2">
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="checkbox" name="intereses" value="ciencia-tecnologia" class="hidden">
+              <div class="flex items-center">
+                <div class="w-10 h-10 flex items-center justify-center bg-blue-100 rounded-full mr-4">
+                  <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900">Ciencia y tecnología</h3>
+                  <p class="text-sm text-gray-500">Robótica, programación, ingenierías</p>
+                </div>
+              </div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="checkbox" name="intereses" value="arte-diseno" class="hidden">
+              <div class="flex items-center">
+                <div class="w-10 h-10 flex items-center justify-center bg-purple-100 rounded-full mr-4">
+                  <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-4 0v1a1 1 0 01-1 1H7a1 1 0 01-1-1v-3a1 1 0 00-1-1H4a2 2 0 110-4h1a1 1 0 001-1V7a1 1 0 011-1h3a1 1 0 001-1V4z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900">Arte y diseño</h3>
+                  <p class="text-sm text-gray-500">Música, pintura, arquitectura, diseño gráfico</p>
+                </div>
+              </div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="checkbox" name="intereses" value="ciencias-sociales" class="hidden">
+              <div class="flex items-center">
+                <div class="w-10 h-10 flex items-center justify-center bg-green-100 rounded-full mr-4">
+                  <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900">Ciencias sociales</h3>
+                  <p class="text-sm text-gray-500">Psicología, sociología, derecho, comunicación</p>
+                </div>
+              </div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="checkbox" name="intereses" value="salud-bienestar" class="hidden">
+              <div class="flex items-center">
+                <div class="w-10 h-10 flex items-center justify-center bg-red-100 rounded-full mr-4">
+                  <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="font-medium text-gray-900">Salud y bienestar</h3>
+                  <p class="text-sm text-gray-500">Medicina, enfermería, nutrición, deportes</p>
+                </div>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 2: Habilidades actuales -->
+      <div id="question2" class="question-container hidden-question">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">2. ¿Cuáles de estas habilidades tienes actualmente?</h2>
+          <div class="space-y-3">
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades" value="analisis-datos" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Análisis de datos y números</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades" value="creatividad" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Creatividad e ideas originales</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades" value="liderazgo" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Liderazgo y trabajo en equipo</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades" value="comunicacion" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Comunicación verbal y escrita</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades" value="solucion-problemas" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Solución de problemas complejos</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 3: Habilidades que desean aprender -->
+      <div id="question3" class="question-container hidden-question">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">3. ¿Qué habilidades te gustaría desarrollar?</h2>
+          <div class="space-y-3">
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades-aprender" value="programacion" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Programación y desarrollo tecnológico</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades-aprender" value="diseno-arte" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Diseño gráfico o habilidades artísticas</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades-aprender" value="gestion-proyectos" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Gestión de proyectos</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades-aprender" value="idiomas" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Idiomas extranjeros</span>
+            </label>
+            <label class="flex items-center space-x-3 cursor-pointer">
+              <input type="checkbox" name="habilidades-aprender" value="ciencias-biologicas" class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500">
+              <span class="text-gray-700">Ciencias biológicas y medicina</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 4: Preferencias de trabajo -->
+      <div id="question4" class="question-container hidden-question">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">4. ¿En qué tipo de ambiente te gustaría trabajar?</h2>
+          <div class="grid gap-4 grid-cols-1 sm:grid-cols-2">
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="radio" name="ambiente-trabajo" value="oficina" class="hidden">
+              <img src="https://placehold.co/400x200/D1E3FF/3B82F6?text=Oficina+moderna" alt="Oficina moderna con escritorios amplios y computadoras" class="w-full h-32 object-cover rounded mb-3">
+              <div class="font-medium text-center">Oficina corporativa</div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="radio" name="ambiente-trabajo" value="remoto" class="hidden">
+              <img src="https://placehold.co/400x200/E0F2FE/0EA5E9?text=Trabajo+remoto" alt="Persona trabajando desde casa con laptop en un espacio cómodo" class="w-full h-32 object-cover rounded mb-3">
+              <div class="font-medium text-center">Trabajo remoto/flexible</div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="radio" name="ambiente-trabajo" value="campo" class="hidden">
+              <img src="https://placehold.co/400x200/DCFCE7/22C55E?text=Trabajo+de+campo" alt="Profesionales trabajando al aire libre con equipos técnicos" class="w-full h-32 object-cover rounded mb-3">
+              <div class="font-medium text-center">Trabajo de campo/al aire libre</div>
+            </label>
+            <label class="option-card cursor-pointer border-2 border-gray-200 rounded-lg p-4 hover:border-blue-300 transition">
+              <input type="radio" name="ambiente-trabajo" value="laboratorio" class="hidden">
+              <img src="https://placehold.co/400x200/FEE2E2/EF4444?text=Laboratorio" alt="Científicos trabajando en un laboratorio con equipos especializados" class="w-full h-32 object-cover rounded mb-3">
+              <div class="font-medium text-center">Laboratorio/investigación</div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pregunta 5: Valores profesionales -->
+      <div id="question5" class="question-container hidden-question">
+        <div class="bg-white p-8 rounded-xl shadow-md">
+          <h2 class="text-2xl font-semibold text-gray-800 mb-6">5. ¿Qué es más importante para ti en una carrera?</h2>
+          <div class="space-y-4">
+            <label class="flex items-start space-x-3 cursor-pointer">
+              <input type="radio" name="valores" value="estabilidad" class="mt-1 w-5 h-5 text-blue-600 rounded-full focus:ring-blue-500">
+              <div>
+                <span class="block font-medium text-gray-700">Estabilidad económica</span>
+                <span class="block text-sm text-gray-500">Un empleo seguro con buen salario</span>
+              </div>
+            </label>
+            <label class="flex items-start space-x-3 cursor-pointer">
+              <input type="radio" name="valores" value="impacto" class="mt-1 w-5 h-5 text-blue-600 rounded-full focus:ring-blue-500">
+              <div>
+                <span class="block font-medium text-gray-700">Impacto social</span>
+                <span class="block text-sm text-gray-500">Contribuir a mejorar la sociedad</span>
+              </div>
+            </label>
+            <label class="flex items-start space-x-3 cursor-pointer">
+              <input type="radio" name="valores" value="crecimiento" class="mt-1 w-5 h-5 text-blue-600 rounded-full focus:ring-blue-500">
+              <div>
+                <span class="block font-medium text-gray-700">Crecimiento profesional</span>
+                <span class="block text-sm text-gray-500">Oportunidades de aprender y ascender</span>
+              </div>
+            </label>
+            <label class="flex items-start space-x-3 cursor-pointer">
+              <input type="radio" name="valores" value="creatividad" class="mt-1 w-5 h-5 text-blue-600 rounded-full focus:ring-blue-500">
+              <div>
+                <span class="block font-medium text-gray-700">Libertad creativa</span>
+                <span class="block text-sm text-gray-500">Espacio para innovar y crear</span>
+              </div>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div id="results" class="hidden-question bg-white p-8 rounded-xl shadow-md">
+        <div class="text-center mb-8">
+          <h2 class="text-3xl font-bold text-gray-900 mb-3">¡Gracias por completar el test!</h2>
+          <p class="text-xl text-gray-600 mb-6">Según tus respuestas, estas son las carreras que mejor podrían adaptarse a tu perfil:</p>
+          <img src="https://placehold.co/600x300/F3F4F6/6B7280?text=Resultados+personalizados" alt="Gráficos mostrando resultados vocacionales con porcentajes y áreas destacadas" class="w-full rounded-lg mb-8">
+        </div>
+        
+        <div id="career-results" class="space-y-6">
+          <!-- Se llenará dinámicamente con JavaScript -->
+        </div>
+        
+        <div class="mt-10 text-center">
+          <p class="text-gray-600 mb-4">¿Quieres recibir más información sobre estas carreras?</p>
+          <div class="flex flex-col sm:flex-row justify-center gap-4">
+            <input type="email" placeholder="Tu correo electrónico" class="px-4 py-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+            <button type="button" class="px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              Enviar resultados
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controles de navegación -->
+      <div class="flex justify-between mt-8">
+        <button id="prevBtn" type="button" class="px-6 py-2 bg-gray-200 text-gray-700 font-medium rounded-lg hover:bg-gray-300 focus:outline-none focus:ring-2 focus:ring-gray-400 hidden">
+          Anterior
+        </button>
+        <button id="nextBtn" type="button" class="ml-auto px-6 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          Siguiente
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Variables de estado
+    let currentQuestion = 1;
+    const totalQuestions = 5;
+    
+    // Mapeo de resultados por carrera
+    const careerMapping = {
+      "ingenieria": {
+        name: "Ingenierías",
+        matches: ["ciencia-tecnologia", "analisis-datos", "programacion", "oficina", "laboratorio"],
+        description: "Las carreras de ingeniería son ideales para mentes analíticas que disfrutan resolver problemas técnicos. Incluyen opciones como Ingeniería Civil, Industrial, Mecánica, Eléctrica y de Sistemas."
+      },
+      "ti": {
+        name: "Tecnologías de Información",
+        matches: ["ciencia-tecnologia", "analisis-datos", "programacion", "solucion-problemas", "remoto"],
+        description: "Si te interesa la tecnología, considera carreras como Ciencias de la Computación, Ingeniería de Software, Inteligencia Artificial o Seguridad Informática."
+      },
+      "salud": {
+        name: "Ciencias de la Salud",
+        matches: ["salud-bienestar", "ciencias-biologicas", "laboratorio", "impacto"],
+        description: "Medicina, Enfermería, Nutrición o Biotecnología son excelentes opciones para quienes buscan mejorar la calidad de vida de las personas."
+      },
+      "derecho": {
+        name: "Derecho y Ciencias Sociales",
+        matches: ["ciencias-sociales", "comunicacion", "liderazgo", "impacto"],
+        description: "Derecho, Relaciones Internacionales o Ciencias Políticas son ideales para quienes tienen habilidades comunicativas e interés por la justicia."
+      },
+      "diseno": {
+        name: "Diseño y Artes",
+        matches: ["arte-diseno", "creatividad", "diseno-arte", "creatividad"],
+        description: "Diseño Gráfico, Arquitectura, Artes Visuales o Música son caminos para expresar tu creatividad profesionalmente."
+      },
+      "administracion": {
+        name: "Administración y Negocios",
+        matches: ["liderazgo", "gestion-proyectos", "oficina", "crecimiento"],
+        description: "Administración de Empresas, Marketing o Finanzas son buenas opciones si te interesa el mundo corporativo y el liderazgo."
+      }
+    };
+
+    // Inicializar eventos
+    document.addEventListener('DOMContentLoaded', function() {
+      // Eventos para las tarjetas de opción
+      document.querySelectorAll('.option-card').forEach(card => {
+        card.addEventListener('click', function() {
+          const input = this.querySelector('input');
+          if (input.type === 'checkbox') {
+            input.checked = !input.checked;
+            this.classList.toggle('selected', input.checked);
+          } else if (input.type === 'radio') {
+            document.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+            this.classList.add('selected');
+            input.checked = true;
+          }
+        });
+      });
+
+      // Botones de navegación
+      document.getElementById('nextBtn').addEventListener('click', goToNextQuestion);
+      document.getElementById('prevBtn').addEventListener('click', goToPreviousQuestion);
+    });
+
+    // Navegación entre preguntas
+    function goToNextQuestion() {
+      if (currentQuestion < totalQuestions) {
+        // Validar respuesta actual antes de avanzar
+        if (!validateCurrentQuestion()) {
+          alert('Por favor responde esta pregunta antes de continuar');
+          return;
+        }
+        
+        document.getElementById(`question${currentQuestion}`).classList.add('hidden-question');
+        currentQuestion++;
+        document.getElementById(`question${currentQuestion}`).classList.remove('hidden-question');
+        updateProgress();
+        updateNavButtons();
+      } else {
+        // Última pregunta, mostrar resultados
+        showResults();
+      }
+    }
+
+    function goToPreviousQuestion() {
+      if (currentQuestion > 1) {
+        document.getElementById(`question${currentQuestion}`).classList.add('hidden-question');
+        currentQuestion--;
+        document.getElementById(`question${currentQuestion}`).classList.remove('hidden-question');
+        updateProgress();
+        updateNavButtons();
+      }
+    }
+
+    function updateNavButtons() {
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      
+      if (currentQuestion === 1) {
+        prevBtn.classList.add('hidden');
+      } else {
+        prevBtn.classList.remove('hidden');
+      }
+      
+      if (currentQuestion === totalQuestions) {
+        nextBtn.textContent = 'Ver resultados';
+      } else {
+        nextBtn.textContent = 'Siguiente';
+      }
+    }
+
+    function updateProgress() {
+      const progress = (currentQuestion / totalQuestions) * 100;
+      document.getElementById('progress').style.width = `${progress}%`;
+      document.getElementById('progress-text').textContent = `${Math.round(progress)}% completado`;
+    }
+
+    function validateCurrentQuestion() {
+      const currentQuestionEl = document.getElementById(`question${currentQuestion}`);
+      
+      // Verificar preguntas de opción múltiple
+      const checkboxes = currentQuestionEl.querySelectorAll('input[type="checkbox"]:checked');
+      if (checkboxes.length > 0) return true;
+      
+      // Verificar preguntas de selección única
+      const radios = currentQuestionEl.querySelectorAll('input[type="radio"]:checked');
+      if (radios.length > 0) return true;
+      
+      return false;
+    }
+
+    function showResults() {
+      document.getElementById(`question${currentQuestion}`).classList.add('hidden-question');
+      
+      // Calcular resultados
+      const formData = new FormData(document.getElementById('testForm'));
+      const selectedOptions = [];
+      
+      for (const [name, value] of formData.entries()) {
+        selectedOptions.push(value);
+      }
+      
+      // Encontrar carreras con más coincidencias
+      const careerScores = {};
+      
+      for (const [key, career] of Object.entries(careerMapping)) {
+        let score = 0;
+        career.matches.forEach(match => {
+          if (selectedOptions.includes(match)) score++;
+        });
+        careerScores[key] = { ...career, score };
+      }
+      
+      // Ordenar carreras por puntaje
+      const sortedCareers = Object.entries(careerScores)
+        .sort((a, b) => b[1].score - a[1].score)
+        .slice(0, 3);
+      
+      // Mostrar resultados
+      const resultsContainer = document.getElementById('career-results');
+      resultsContainer.innerHTML = '';
+      
+      sortedCareers.forEach(([key, career]) => {
+        const matchPercentage = Math.min(100, career.score * 20); // Máximo 100%
+        
+        const careerEl = document.createElement('div');
+        careerEl.className = 'bg-gray-50 p-6 rounded-lg border border-gray-200';
+        careerEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4">
+            <h3 class="text-xl font-bold text-gray-900">${career.name}</h3>
+            <div class="flex items-center mt-2 sm:mt-0">
+              <div class="w-24 h-2 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-full bg-blue-500 rounded-full" style="width: ${matchPercentage}%"></div>
+              </div>
+              <span class="ml-3 font-medium text-gray-700">${matchPercentage}%</span>
+            </div>
+          </div>
+          <p class="text-gray-600">${career.description}</p>
+          <div class="mt-4">
+            <button class="text-blue-600 hover:text-blue-800 font-medium">
+              Ver más detalles →
+            </button>
+          </div>
+        `;
+        
+        resultsContainer.appendChild(careerEl);
+      });
+      
+      document.getElementById('results').classList.remove('hidden-question');
+      document.getElementById('nextBtn').classList.add('hidden');
+      document.getElementById('prevBtn').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>
